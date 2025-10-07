@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 Happy Diwali! A Personalised Greeting 🪔</title>
+    <style>
+        /* CSS Styling: धार्मिक और festive theme */
+        body {
+            font-family: 'Georgia', serif;
+            text-align: center;
+            background: linear-gradient(to bottom, #7e1e9b, #300063); /* गहरा बैंगनी से नीला */
+            color: #ffffff; /* सफेद टेक्स्ट */
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #4b0082;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(255, 165, 0, 0.8);
+            border: 5px solid #ffcc00;
+        }
+
+        #greetingImage {
+            max-width: 90%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #ff4500;
+            text-shadow: 2px 2px #fff;
+            margin-bottom: 10px;
+        }
+
+        #senderMessage {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            color: #e65c00;
+        }
+        
+        p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        #shareBox {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ffcc00;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        input[type="text"] {
+            padding: 12px;
+            width: 70%;
+            border: 2px solid #ff9900;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .button-group button {
+            padding: 12px 15px;
+            margin: 5px;
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .button-group button:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+
+        #shareAppButton {
+            background-color: #25D366; /* WhatsApp/Green Theme */
+        }
+        #shareAppButton:hover {
+            background-color: #128C7E;
+        }
+
+        #linkOutput {
+            margin-top: 15px; 
+            word-wrap: break-word; 
+            color: #008000;
+            font-weight: bold;
+        }
+        
+        /* FIREWORKS CSS (Previous code) */
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: radial-gradient(white, gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework-burst 1s ease-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes firework-burst {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        .firework:nth-child(2) { animation-delay: 0.5s; }
+        .firework:nth-child(3) { animation-delay: 1s; }
+        .firework:nth-child(4) { animation-delay: 1.5s; }
+        .firework:nth-child(5) { animation-delay: 2s; }
+        .firework:nth-child(6) { animation-delay: 2.5s; }
+    </style>
+</head>
+<body>
+
+    <div id="fireworks-container"></div>
+    
+    <div class="container">
+        <h1>🪔 श्री गणेशाय नमः 🕉️</h1>
+        
+        <img id="greetingImage" src="Diwali.gif" alt="Happy Diwali Animated Greeting">
+
+        <div id="senderMessage">Happy Diwali! 🌟</div>
+
+        <p>May the divine light of Diwali bring you **prosperity, joy, and good health!**</p>
+        <p style="font-size: 0.9em; color: #8b0000; font-style: italic;">From our family to yours.</p>
+
+        <div id="shareBox">
+            <h2>Send Your Personal Greeting!</h2>
+            
+            <div class="input-group">
+                <input type="text" id="nameInput" placeholder="Type Your Name (e.g., Rahul)">
+            </div>
+
+            <div class="button-group">
+                <button onclick="generateLink()">🔗 Generate Link</button>
+                <button id="shareAppButton" onclick="shareGreeting()">📱 Share via App</button>
+            </div>
+            
+            <p id="linkOutput"></p>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript for Personalization and Link Generation
+
+        // 1. URL से नाम प्राप्त करें और Message अपडेट करें (Previous Code)
+        const urlParams = new URLSearchParams(window.location.search);
+        const senderName = urlParams.get('from');
+        const messageElement = document.getElementById('senderMessage');
+
+        if (senderName) {
+            messageElement.innerHTML = `Happy Diwali from ${decodeURIComponent(senderName)}! ✨`;
+        } else {
+            messageElement.innerHTML = `Happy Diwali! 🌟`;
+        }
+
+        // 2. Share Link generate करें (Previous Code)
+        function generateShareUrl(name) {
+            const hostUrl = window.location.origin + window.location.pathname;
+            const encodedName = encodeURIComponent(name);
+            return `${hostUrl}?from=${encodedName}`;
+        }
+        
+        function generateLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            const linkOutput = document.getElementById('linkOutput');
+            
+            if (name === "") {
+                alert("Please enter your name to generate a share link.");
+                return;
+            }
+
+            const shareLink = generateShareUrl(name);
+            linkOutput.innerHTML = `**Your Share Link:** <br> <a href="${shareLink}" target="_blank">${shareLink}</a>`;
+            
+            // Link को क्लिपबोर्ड पर copy करें
+            navigator.clipboard.writeText(shareLink).then(() => {
+                linkOutput.innerHTML += `<br><span style="color: blue; font-size: 0.9em;">(Link copied to clipboard!)</span>`;
+            }).catch(err => {
+                console.error('Could not copy text: ', err);
+            });
+        }
+        
+        // 3. Web Share API के माध्यम से शेयर करें (New Feature)
+        async function shareGreeting() {
+            const name = document.getElementById('nameInput').value.trim();
+            
+            if (name === "") {
+                alert("Please enter your name to share the greeting.");
+                return;
+            }
+
+            if (navigator.share) {
+                const shareLink = generateShareUrl(name);
+                
+                try {
+                    await navigator.share({
+                        title: 'Happy Diwali Greeting! 🪔',
+                        text: `✨ Wish you a Happy Diwali from ${name}! Click this link to see your special greeting:`,
+                        url: shareLink
+                    });
+                    document.getElementById('linkOutput').innerHTML = `<span style="color: #25D366; font-size: 0.9em;">Greeting shared successfully!</span>`;
+                } catch (error) {
+                    console.error('Sharing failed', error);
+                    document.getElementById('linkOutput').innerHTML = `<span style="color: red; font-size: 0.9em;">Sharing failed or cancelled. Copy the link instead.</span>`;
+                }
+            } else {
+                // यदि Web Share API supported नहीं है (जैसे Desktop Browser में)
+                alert('Web Share API is not supported on this browser/device. Please use the "Generate Link" button and copy the link manually.');
+                // fallback के तौर पर लिंक generate करें
+                generateLink();
+            }
+        }
+        
+        // 4. Firecracker/Fireworks Effect (Previous Code)
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = `${Math.random() * 100}vw`;
+            firework.style.top = `${Math.random() * 100}vh`;
+            const size = Math.random() * 5 + 3;
+            firework.style.width = `${size}px`;
+            firework.style.height = `${size}px`;
+            firework.style.animationDuration = `${Math.random() * 1.5 + 1}s`;
+            document.getElementById('fireworks-container').appendChild(firework);
+            setTimeout(() => { firework.remove(); }, 3000);
+        }
+
+        setInterval(createFirework, 500);
+        for(let i=0; i<5; i++) {
+            setTimeout(createFirework, i * 200);
+        }
+    </script>
+<script type="text/javascript">
+	atOptions = {
+		'key' : 'dcff9bc42d28bc4f02964d13eeb5a1a8',
+		'format' : 'iframe',
+		'height' : 60,
+		'width' : 468,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/dcff9bc42d28bc4f02964d13eeb5a1a8/invoke.js"></script>
+
+</body>
+</html>
